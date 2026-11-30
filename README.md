@@ -6,6 +6,17 @@ In the convention of Table 2 of `arXiv:2611.37893v1`, each facet inequality is w
 
 ---
 
+## Paper
+
+- **Title:** *Quantum bounds for the facet classes of the `(2,5,3,2)` Bell scenario and a five-setting quantum behaviour*
+- **Author:** Omar Mohamed (The City College of New York)
+- **Files:** [`paper/note.pdf`](paper/note.pdf) (11 pages) · [`paper/note.tex`](paper/note.tex)
+- **Status:** Not peer reviewed; not on arXiv.
+
+The paper presents the exact quantum minima for seven of the nine nontrivial facet classes of `(2,5,3,2)` — $(1 - \sqrt{2})/2$ for class 2, $1 - \sqrt{2}$ for classes 4, 6, 8, and 10 over $\mathbb{Q}(\sqrt{2})$, and $(6 - 4\sqrt{6})/15$ for classes 3 and 5 via a two-qutrit strategy over $\mathbb{Q}(\sqrt{6})(\sqrt{4 - \sqrt{6}})$ and a sum-of-squares certificate over $\mathbb{Q}(\sqrt{6})$ — together with certified rational intervals for classes 7 and 9 (widths $1.0 \times 10^{-9}$ and $6.9 \times 10^{-8}$; no exact value claimed), the identification of classes 3 and 5 as the two output liftings of Pironio's inequality studied by Brunner et al. (with numerical value `0.2532` in the literature and in two rows of Jesus and Zambrini Cruzeiro, *Phys. Rev. A* **108**, 052220 (2023)), the explicit class-10 five-setting quantum behaviour whose five four-setting restrictions are local, and the written proof of the general $K$-versus-$(K-1)$ theorem.
+
+---
+
 ## Evidence Classes
 
 Four evidence classes are kept strictly separate throughout this repository:
@@ -15,7 +26,7 @@ Four evidence classes are kept strictly separate throughout this repository:
    - *Certified rational interval:* a rational strategy value (upper bound) and a rational sum-of-squares certificate bound (lower bound) enclose the minimum, which is not determined.
 2. **Numerical evidence only:** Floating-point or high-precision solver output (`data/oqp1_exact/numerics/`), used solely to locate candidates and never as proof.
 3. **Published by others:** Prior results from the literature (Tsirelson's bound for class 2; the Pironio / Brunner et al. / Navascués–Vértesi dimension-witness inequality and numerical values for classes 5 and 3; the numerical tables of Jesus and Zambrini Cruzeiro; the completeness of the `(2, 5, 3, 2)` facet classification of `arXiv:2611.37893v1`).
-4. **Written proof, not machine-checked:** The general $K$-versus-$(K-1)$ theorem below is established by a complete written proof (a note with the proof is in preparation) and is not machine-checked; only its class-10 instance is checked in exact arithmetic.
+4. **Written proof, not machine-checked:** The general $K$-versus-$(K-1)$ theorem below is established by a complete written proof in [`paper/note.pdf`](paper/note.pdf) and is not machine-checked; only its class-10 instance is checked in exact arithmetic.
 
 Every certified lower bound in this repository uses only projector relations and Alice–Bob commutation, so it holds for **every commuting-operator behaviour**, while every achievable strategy is finite-dimensional.
 
@@ -98,14 +109,14 @@ This answers positively, for the `(2, 5, 3, 2)` scenario ($K = 5$), the quantum 
 
 **Theorem.** *In any Bell scenario $(X, K, A, B)$ with $K \ge 2$, let $F \ge 0$ be a facet inequality of the local polytope $\mathcal{L}$ for which all $K$ Bob settings are indispensable, and let $q$ be a quantum behaviour with $F(q) < 0$. Then some quantum behaviour $p$ has $F(p) < 0$ (hence is nonlocal), while its restriction $\pi_S(p)$ lies in the local polytope $\mathcal{L}_S$ for every nonempty proper subset $S$ of Bob's settings, in particular for every subset of $K - 1$ settings.*
 
-The proof of this general theorem is a complete written proof and is **not machine-checked** (only its class-10 instance is checked in exact arithmetic); a note with the proof is in preparation.
+The proof of this general theorem is a complete written proof in [`paper/note.pdf`](paper/note.pdf) and is **not machine-checked** (only its class-10 instance is checked in exact arithmetic).
 
 ---
 
 ## Limits
 
 - **Undetermined minima:** The quantum minima of classes 7 and 9 are not determined; only the certified rational intervals above are proved, and no closed form is claimed for them.
-- **Scope of the five-setting results:** The explicit exact-arithmetic example is for `(2, 5, 3, 2)` ($K = 5$) only. The general theorem holds in every scenario but is conditional: whether the $K$-versus-$(K - 1)$ phenomenon occurs for given $(X, A, B)$ depends on whether some facet with $K$ indispensable settings is quantum-violated in that scenario, which is not addressed here. The proof of the general theorem is written out in full (a note with the proof is in preparation) and is not machine-checked; only its class-10 instance is checked in exact arithmetic.
+- **Scope of the five-setting results:** The explicit exact-arithmetic example is for `(2, 5, 3, 2)` ($K = 5$) only. The general theorem holds in every scenario but is conditional: whether the $K$-versus-$(K - 1)$ phenomenon occurs for given $(X, A, B)$ depends on whether some facet with $K$ indispensable settings is quantum-violated in that scenario, which is not addressed here. The proof of the general theorem is written out in full in [`paper/note.pdf`](paper/note.pdf) and is not machine-checked; only its class-10 instance is checked in exact arithmetic.
 - **Prior-art coverage:** The dated source checks recorded in `data/oqp1_facets/prior_art_checks.json`, `data/oqp1_exact/prior_art_checks_phase2.json`, and `data/oqp1_exact/prior_art_checks_phase3.json` have incomplete citing-literature coverage; novelty claims above are strictly scoped to those recorded sources and searches.
 
 ---
@@ -118,6 +129,9 @@ The proof of this general theorem is a complete written proof and is **not machi
 ├── LICENSE                                         # MIT License
 ├── pyproject.toml
 ├── verify.sh                                       # One-command zero-dependency exact verifier
+├── paper/
+│   ├── note.pdf                                    # 11-page preprint (not peer reviewed; not on arXiv)
+│   └── note.tex                                    # LaTeX source of the preprint
 ├── src/qc_lab/
 │   ├── __init__.py
 │   ├── oracles.py                                  # Exact rational pivoted LDL^T PSD oracle
