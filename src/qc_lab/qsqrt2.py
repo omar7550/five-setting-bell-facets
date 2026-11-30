@@ -30,6 +30,11 @@ class QS2:
     a: Fraction
     b: Fraction = Fraction(0)
 
+    def __post_init__(self):
+        # coerce the coordinates to Fraction (ints, Fractions and rational strings are accepted)
+        object.__setattr__(self, "a", Fraction(self.a))
+        object.__setattr__(self, "b", Fraction(self.b))
+
     # -- construction -------------------------------------------------------------------------
     @staticmethod
     def of(x) -> "QS2":

@@ -1,6 +1,6 @@
 # Quantum Bounds for the Facet Classes of the `(2, 5, 3, 2)` Bell Scenario and a Five-Setting Quantum Behaviour
 
-Self-contained exact-arithmetic data, strategies, sum-of-squares certificates, four-setting local decompositions, and standalone Python verification scripts for the nine nontrivial facet classes of the `(2, 5, 3, 2)` Bell scenario classified in Table 2 (Section 8.6) of E. Zambrini Cruzeiro and N. Gisin, [`arXiv:2611.37893v1`](https://arxiv.org/abs/2611.37893v1) (2026).
+Self-contained exact-arithmetic data, strategies, sum-of-squares certificates, four-setting local decompositions, literature identifications, and standalone Python verification scripts for the nine nontrivial facet classes of the `(2, 5, 3, 2)` Bell scenario classified in Table 2 (Section 8.6) of E. Zambrini Cruzeiro and N. Gisin, [`arXiv:2611.37893v1`](https://arxiv.org/abs/2611.37893v1) (2026).
 
 In the convention of Table 2 of `arXiv:2611.37893v1`, each facet inequality is written as $F \ge 0$ on the local polytope (local minimum $0$, quantum violation $F < 0$).
 
@@ -10,11 +10,11 @@ In the convention of Table 2 of `arXiv:2611.37893v1`, each facet inequality is w
 
 Four evidence classes are kept strictly separate throughout this repository:
 
-1. **Proved in exact arithmetic:** Checked from the committed data by exact-arithmetic scripts without floating-point steps, over $\mathbb{Q}$ or over $\mathbb{Q}(\sqrt{2})$. Statements about a quantum minimum are of two distinct kinds:
-   - *Proved exactly over a number field:* an exact strategy and an exact sum-of-squares certificate over $\mathbb{Q}(\sqrt{2})$ match to the same algebraic number, determining the minimum.
+1. **Proved in exact arithmetic:** Checked from the committed data by exact-arithmetic scripts without floating-point steps (`scripts/oqp1_t0_verify_facets.py`, `scripts/oqp1_certify.py`, `scripts/oqp1_exact_certify.py`, `scripts/oqp1_phase3_certify.py`, `scripts/oqp1_literature_identification.py`), over $\mathbb{Q}$, $\mathbb{Q}(\sqrt{2})$, $\mathbb{Q}(\sqrt{6})$, or $\mathbb{Q}(\sqrt{6})(\sqrt{4 - \sqrt{6}})$. Statements about a quantum minimum come in two distinct kinds:
+   - *Proved exactly over a number field:* an exact strategy and an exact sum-of-squares certificate over a number field match to the same algebraic number, determining the minimum.
    - *Certified rational interval:* a rational strategy value (upper bound) and a rational sum-of-squares certificate bound (lower bound) enclose the minimum, which is not determined.
 2. **Numerical evidence only:** Floating-point or high-precision solver output (`data/oqp1_exact/numerics/`), used solely to locate candidates and never as proof.
-3. **Published by others:** Prior results from the literature (Tsirelson's bound for class 2; the Pironio / Brunner et al. / Navascués–Vértesi dimension-witness inequality for class 5; the completeness of the `(2, 5, 3, 2)` facet classification of `arXiv:2611.37893v1`).
+3. **Published by others:** Prior results from the literature (Tsirelson's bound for class 2; the Pironio / Brunner et al. / Navascués–Vértesi dimension-witness inequality and numerical values for classes 5 and 3; the numerical tables of Jesus and Zambrini Cruzeiro; the completeness of the `(2, 5, 3, 2)` facet classification of `arXiv:2611.37893v1`).
 4. **Written proof, not machine-checked:** The general $K$-versus-$(K-1)$ theorem below is established by a complete written proof (a note with the proof is in preparation) and is not machine-checked; only its class-10 instance is checked in exact arithmetic.
 
 Every certified lower bound in this repository uses only projector relations and Alice–Bob commutation, so it holds for **every commuting-operator behaviour**, while every achievable strategy is finite-dimensional.
@@ -31,49 +31,56 @@ Requirements: Python 3.10+ (standard library only for full exact verification; `
 
 This runs without floating-point arithmetic or external solvers and checks:
 1. `scripts/oqp1_t0_verify_facets.py`: exact transcription of all 10 rows of Table 2 (`arXiv:2611.37893v1`), validity on all 288 deterministic strategies, affine rank $28 = D - 1$, indispensable Bob setting counts (`1, 1, 3, 3, 2` for $m = 1,\dots,5$), saturating counts for classes 9 and 10 (`50` and `64`), pairwise inequivalence, and Cope–Colbeck `(2, 3, 3, 2)` equivalences (classes 3, 4, 5 $\leftrightarrow$ $I^2, I^3, I^1$).
-2. `scripts/oqp1_certify.py`: exact rational orthogonality/completeness/nonsignalling of all 9 strategies, exact rational normal-form identities and pivoted $LDL^\top$ positive semidefiniteness of all 9 Gram certificates, and exact verification of the class-10 five-setting / four-local construction (`data/oqp1_facets/t1_results.json`, `t2_results.json`).
-3. `scripts/oqp1_exact_certify.py`: exact $\mathbb{Q}(\sqrt{2})$ strategies and pivoted $LDL^\top$ Gram certificates for classes 2, 4, 6, 8, and 10, exact verification on all 288 deterministic strategies of the post-processing maps $T$ and $T'$ equating classes 3 and 5 (`data/oqp1_exact/exact_results.json`, `postprocessing_3_5.json`).
-4. `tests/test_oqp1_facets.py` and `tests/test_oqp1_exact.py` (when `pytest` is installed).
+2. `scripts/oqp1_certify.py`: exact rational orthogonality/completeness/nonsignalling of all 9 first-stage strategies, exact rational normal-form identities and pivoted $LDL^\top$ positive semidefiniteness of all 9 first-stage Gram certificates, and exact verification of the class-10 five-setting / four-local construction (`data/oqp1_facets/t1_results.json`, `t2_results.json`).
+3. `scripts/oqp1_exact_certify.py`: exact $\mathbb{Q}(\sqrt{2})$ strategies and pivoted $LDL^\top$ Gram certificates for classes 2, 4, 6, 8, and 10, and exact verification on all 288 deterministic strategies of the post-processing maps $T$ and $T'$ equating classes 3 and 5 (`data/oqp1_exact/exact_results.json`, `postprocessing_3_5.json`).
+4. `scripts/oqp1_phase3_certify.py`: exact $\mathbb{Q}(\sqrt{6})(\sqrt{4 - \sqrt{6}})$ strategy and exact $\mathbb{Q}(\sqrt{6})$ Gram certificate proving $\min F_5 = \min F_3 = (6 - 4\sqrt{6})/15$, plus symmetry-reduced exact rational certificates tightening the certified intervals for classes 7 and 9 (`data/oqp1_exact/phase3_results.json`).
+5. `scripts/oqp1_literature_identification.py`: exact integer check over all 288 deterministic strategies identifying classes 5 and 3 as the two output liftings of Pironio (2014) Eq. (3) and Brunner et al. (2008) Eq. (5) (`data/oqp1_exact/literature_identification.json`).
+6. `tests/test_oqp1_facets.py`, `tests/test_oqp1_exact.py`, and `tests/test_oqp1_phase3.py` (when `pytest` is installed).
 
 ---
 
 ## Summary of Results
 
-### 1. Five Quantum Minima Proved Exactly over $\mathbb{Q}(\sqrt{2})$ (Proved in Exact Arithmetic)
+### 1. Status of the Nine Nontrivial Classes (Proved in Exact Arithmetic)
 
-For classes 2, 4, 6, 8, and 10, a $2 \times 2$ two-qubit strategy over $\mathbb{Q}(\sqrt{2})$ and a sum-of-squares certificate over $\mathbb{Q}(\sqrt{2})$ yield the same algebraic number, proving the exact quantum minimum (for every commuting-operator behaviour):
+Seven of the nine nontrivial facet classes (2, 3, 4, 5, 6, 8, and 10) have quantum minima **proved exactly over a number field** (an exact finite-dimensional strategy and an exact sum-of-squares certificate match to the same algebraic number, valid for every commuting-operator behaviour). For classes 7 and 9, **the minimum is not determined**; only **certified rational intervals** are proved (endpoints rounded **outward** to 12 decimal places):
 
-| Class | $m$ | Quantum minimum of $F$ | Field | Strategy dims | Certificate level | Gram size | Gram rank |
-|---:|---:|:---:|:---:|:---:|:---:|---:|---:|
-| 2 | 2 | $(1 - \sqrt{2})/2$ | $\mathbb{Q}(\sqrt{2})$ | $2 \times 2$ | $1 + A + B$ | 7 | 2 |
-| 4 | 3 | $1 - \sqrt{2}$ | $\mathbb{Q}(\sqrt{2})$ | $2 \times 2$ | $1 + A + B + AB$ | 20 | 16 |
-| 6 | 4 | $1 - \sqrt{2}$ | $\mathbb{Q}(\sqrt{2})$ | $2 \times 2$ | $1 + A + B + AB$ | 25 | 21 |
-| 8 | 4 | $1 - \sqrt{2}$ | $\mathbb{Q}(\sqrt{2})$ | $2 \times 2$ | $1 + A + B + AB$ | 25 | 21 |
-| 10 | 5 | $1 - \sqrt{2}$ | $\mathbb{Q}(\sqrt{2})$ | $2 \times 2$ | $1 + A + B + AB$ | 30 | 26 |
+| Class | $m$ | Status | Quantum minimum of $F$, or certified interval | Field | Certificate level | Gram size |
+|---:|---:|:---|:---|:---|:---|---:|
+| 2 | 2 | Proved exactly over a number field | $(1 - \sqrt{2})/2$ | $\mathbb{Q}(\sqrt{2})$ | `1+A+B` | 7 |
+| 3 | 3 | Proved exactly over a number field (via equality with class 5) | $(6 - 4\sqrt{6})/15$ | certificate $\mathbb{Q}(\sqrt{6})$, strategy $\mathbb{Q}(\sqrt{6})(\sqrt{4 - \sqrt{6}})$ | `1+A+B+AB+AAB` | 28 |
+| 4 | 3 | Proved exactly over a number field | $1 - \sqrt{2}$ | $\mathbb{Q}(\sqrt{2})$ | `1+A+B+AB` | 20 |
+| 5 | 3 | Proved exactly over a number field | $(6 - 4\sqrt{6})/15$ | certificate $\mathbb{Q}(\sqrt{6})$, strategy $\mathbb{Q}(\sqrt{6})(\sqrt{4 - \sqrt{6}})$ | `1+A+B+AB+AAB` | 28 |
+| 6 | 4 | Proved exactly over a number field | $1 - \sqrt{2}$ | $\mathbb{Q}(\sqrt{2})$ | `1+A+B+AB` | 25 |
+| 7 | 4 | Certified rational interval | `[-0.306279984155, -0.306279983159]`, width `1.0e-09` | $\mathbb{Q}$ | `1+A+B+AA+AB+BB+AAB+ABB` | 125 |
+| 8 | 4 | Proved exactly over a number field | $1 - \sqrt{2}$ | $\mathbb{Q}(\sqrt{2})$ | `1+A+B+AB` | 25 |
+| 9 | 5 | Certified rational interval | `[-0.414222930000, -0.414222860662]`, width `6.9e-08` | $\mathbb{Q}$ | `1+A+B+AA+AB+BB+AAB+ABB+AAA` | 194 |
+| 10 | 5 | Proved exactly over a number field | $1 - \sqrt{2}$ | $\mathbb{Q}(\sqrt{2})$ | `1+A+B+AB` | 30 |
 
 *Class 2 baseline (published by others):* Class 2 is a lifted CHSH inequality (Section 8.5, Eqs. (103)–(104) of `arXiv:2611.37893v1`), and its quantum minimum $(1 - \sqrt{2})/2$ follows from Tsirelson's bound $2\sqrt{2}$ (B. S. Cirel'son, *Lett. Math. Phys.* **4**, 93–100 (1980)). It serves as the baseline here, not a new value.
 
-### 2. Four Certified Rational Intervals (Proved in Exact Arithmetic; Minimum Not Determined)
-
-For classes 3, 5, 7, and 9, **no exact value is claimed in this release**. Exact rational finite-dimensional strategies give upper bounds on $\min F$, and exact rational sum-of-squares certificates give lower bounds valid for every commuting-operator behaviour. Displayed endpoints are rounded **outward** to 12 decimal places (achievable $F$ rounded toward $+\infty$, certified $\lambda$ rounded toward $-\infty$) so each displayed interval contains the exact rational interval in `data/oqp1_facets/t1_results.json`:
-
-| Class | $m$ | Achievable $F$ (UB) | Certified $\lambda$ (LB) | Gap | NPA basis | Gram size | Strategy dims |
-|---:|---:|---:|---:|---:|:---|---:|:---:|
-| 3 | 3 | `-0.253197264741` | `-0.253197361000` | `9.6e-8` | `1+A+B+AA+AB+BB+AAB+ABB` | 82 | $4 \times 4$ |
-| 5 | 3 | `-0.253197264741` | `-0.253197362000` | `9.7e-8` | `1+A+B+AA+AB+BB+AAB+ABB` | 82 | $3 \times 3$ |
-| 7 | 4 | `-0.306279983159` | `-0.306280084000` | `1.0e-7` | `1+A+B+AA+AB+BB+AAB+ABB` | 125 | $5 \times 5$ |
-| 9 | 5 | `-0.414222860662` | `-0.414234074000` | `1.1e-5` | `1+A+B+AA+AB+BB+AAB` | 98 | $6 \times 6$ |
-
-Consequences:
+*Consequences:*
 - **All nine nontrivial classes admit quantum violations** ($F < 0$ for classes 2–10). Conditional on the completeness of the classification in `arXiv:2611.37893v1` (published by others: Theorem 1 and Section 8.6), every facet of `(2, Y, 3, 2)` other than positivity is violated by quantum correlations for every $Y$.
-- **Class 9 lies strictly below $1 - \sqrt{2}$:** the $6 \times 6$ rational strategy achieves a rational value strictly below $1 - \sqrt{2}$ (checked exactly by comparing squares).
+- **Class 9 lies strictly below $1 - \sqrt{2}$:** the $6 \times 6$ rational strategy achieves `-0.414222860662` (rounded up), strictly below $1 - \sqrt{2}$ (checked exactly by comparing squares).
 
-### 3. Classes 3 and 5: Equal Quantum Minima and Relation to Published Work
+### 2. Classes 5 and 3: Exact Quantum Minimum `(6 - 4*sqrt(6))/15` and Relation to Published Work
 
-- **Equal quantum minima (proved in exact arithmetic):** Two local post-processing maps $T$ and $T'$ (`data/oqp1_exact/postprocessing_3_5.json`) satisfy $F_5(T(p)) = F_3(p)$ and $F_3(T'(p)) = F_5(p)$ on all 288 deterministic strategies of `(2, 5, 3, 2)`, hence on the whole nonsignalling space. Since local post-processing preserves quantum behaviours, $\min F_3 = \min F_5$ (even though classes 3 and 5 are inequivalent under relabellings).
-- **Published work on class 5 (published by others):** Class 5 is a known inequality. Up to relabelling and an outcome lifting, it is the facet inequality of **S. Pironio**, *J. Phys. A: Math. Theor.* **47**, 424020 (2014), [`arXiv:1402.6914v2`](https://arxiv.org/abs/1402.6914v2), Eq. (3), which **N. Brunner, S. Pironio, A. Acín, N. Gisin, A. A. Méthot, and V. Scarani**, *Phys. Rev. Lett.* **100**, 210503 (2008), [`arXiv:0802.0760v2`](https://arxiv.org/abs/0802.0760v2), Eq. (5), studied as a dimension witness (their Eq. (5) prints the constant term as $+1$, in the arXiv version and in the journal; the stated local bound $E \le 0$ holds with the constant $-1$, and with it $E = -F_5$ under the relabelling). They report the maximal quantum value `0.2532` (in the normalisation used here, minimum `-0.2532`), attained with two qutrits, and the two-qubit value $1/\sqrt{2} - 1/2$ (here $(1 - \sqrt{2})/2$). **M. Navascués and T. Vértesi**, *Phys. Rev. Lett.* **115**, 020501 (2015), [`arXiv:1412.0924`](https://arxiv.org/abs/1412.0924), recovered the two-qubit value independently and quote `0.2532` for the two-qutrit quantum maximum.
-- **What is new here for classes 3 and 5:** the certified rational interval `[-0.253197361000, -0.253197264741]` (width `9.6e-8`, endpoints rounded outward, valid for every commuting-operator behaviour; every point rounds to `-0.2532` at four decimal places). That the two classes have equal quantum values is also visible in the numerical tables of J. Jesus and E. Zambrini Cruzeiro, `arXiv:2212.03212v3` (two rows named `I_[[2,3],[2,2,2]]`); it is proved here exactly.
-- **Candidate value (`numerical evidence only`):** A 50-digit seesaw refinement from the $3 \times 3$ class-5 strategy (`data/oqp1_exact/numerics/highprec_class5.json`) followed by an integer-relation search gives the polynomial $-15x^2 + 12x + 4$, whose root $(6 - 4\sqrt{6})/15$ agrees with the refined value to 45 digits. **Numerical evidence only: a candidate, not a proved value.**
+- **Exact equality of classes 3 and 5 (proved in exact arithmetic):** Two local post-processing maps $T$ and $T'$ (`data/oqp1_exact/postprocessing_3_5.json`) satisfy $F_5(T(p)) = F_3(p)$ and $F_3(T'(p)) = F_5(p)$ on all 288 deterministic strategies of `(2, 5, 3, 2)`, hence on the whole nonsignalling space. Since the new measurement operators are sums of the old ones on the same Hilbert space, $T$ and $T'$ preserve both finite-dimensional and commuting-operator quantum behaviours, proving $\min F_3 = \min F_5$.
+- **Quantum minimum over $\mathbb{Q}(\sqrt{6})$ (proved exactly over a number field):** Fields $K_1 = \mathbb{Q}(\sqrt{6})$ and $K_2 = K_1(\sqrt{4 - \sqrt{6}})$ are constructed as an exact tower of real quadratic extensions (`src/qc_lab/numfield_tower.py`), with every sign decided recursively down to $\mathbb{Q}$ and each radicand certified a non-square because its norm to $\mathbb{Q}$ is not a rational square.
+  - *Achievable side:* a committed $3 \times 3$ projective two-qutrit strategy with entries in $K_2$ (`data/oqp1_exact/class5_tower_strategy.json`) achieves $F_5 = (6 - 4\sqrt{6})/15$ exactly in $K_2$.
+  - *Bound side:* a committed sum-of-squares certificate over $K_1 = \mathbb{Q}(\sqrt{6})$ (`data/oqp1_exact/class5_qsqrt6_certificate.json`, level `1+A+B+AB+AAB`, Gram size 28) proves $F_5 \ge (6 - 4\sqrt{6})/15$ for every commuting-operator behaviour via exact normal-form identity and exact pivoted $LDL^\top$ over $K_1$.
+  - Hence the quantum minimum of class 5 is $(6 - 4\sqrt{6})/15$, and by the exact equality above the quantum minimum of class 3 is $(6 - 4\sqrt{6})/15$ as well.
+- **Published work on classes 5 and 3 (published by others; identifications proved in exact arithmetic):** Checked in exact integer arithmetic by `scripts/oqp1_literature_identification.py` (`data/oqp1_exact/literature_identification.json`), class 5 is, after relabelling and an output lifting (merging two outcomes of Alice's second setting), the facet inequality of **S. Pironio**, *J. Phys. A: Math. Theor.* **47**, 424020 (2014), [`arXiv:1402.6914v2`](https://arxiv.org/abs/1402.6914v2), Eq. (3) (6 of 576 maps match on all 288 deterministic strategies), and of **N. Brunner, S. Pironio, A. Acín, N. Gisin, A. A. Méthot, and V. Scarani**, *Phys. Rev. Lett.* **100**, 210503 (2008), [`arXiv:0802.0760v2`](https://arxiv.org/abs/0802.0760v2), Eq. (5) (6 maps; as printed, Eq. (5) has constant $+1$ and maximum $2$ on deterministic strategies, whereas with constant $-1$ its local bound is $0$ and matches $-F_5$); class 3 is the other output lifting of Pironio's Eq. (3) (6 maps). Those papers and **M. Navascués and T. Vértesi**, *Phys. Rev. Lett.* **115**, 020501 (2015), [`arXiv:1412.0924`](https://arxiv.org/abs/1412.0924), state the two-qutrit quantum value numerically as `0.2532` (here `-0.2532`) and the two-qubit value as $1/\sqrt{2} - 1/2 \approx 0.2071$. **J. Jesus and E. Zambrini Cruzeiro**, *Phys. Rev. A* **108**, 052220 (2023), [`arXiv:2212.03212v3`](https://arxiv.org/abs/2212.03212v3), Tables X–XII, list two rows named `I_[[2,3],[2,2,2]]` with numerical values `0.2071` ($d = 2$) and `0.2532` ($d = 3, 4$, NPA level 2) and a row `I_2332` with `0.4142` (coefficients not displayed; attributed to that paper as numerical values published by others).
+- **What is new here:** New here, against the sources and searches recorded in `data/oqp1_facets/prior_art_checks.json`, `data/oqp1_exact/prior_art_checks_phase2.json`, and `data/oqp1_exact/prior_art_checks_phase3.json` (the citing-literature lists checked there are incomplete) and beyond the numerical values above and Tsirelson's bound for class 2: the certified rational intervals (classes 3 to 10) and the quantum minima determined over number fields for classes 3, 4, 5, 6, 8, and 10. That classes 3 and 5 have equal quantum minima is not new as a numerical fact: both are output liftings of the same inequality, and the two rows named `I_[[2,3],[2,2,2]]` of `arXiv:2212.03212v3` carry the same values; it is proved here exactly.
+
+### 3. Classes Whose Minimum Is Not Determined (Classes 7 and 9)
+
+For classes 7 and 9, **no exact value is claimed**. Exact rational finite-dimensional strategies give upper bounds on $\min F$, and exact rational symmetry-reduced sum-of-squares certificates (verified by exact normal-form identity and exact blockwise pivoted $LDL^\top$ over $\mathbb{Q}$ under a symmetry-adapted integer congruence $W = U^\top G U$) give lower bounds valid for every commuting-operator behaviour:
+
+- **Class 7** (`data/oqp1_exact/symmetric_certificates/class7_level3_symmetric.json`, level `1+A+B+AA+AB+BB+AAB+ABB`, Gram size 125): certified rational interval `[-0.306279984155, -0.306279983159]`, width `1.0e-09` (improved from `1.0e-07` in the first stage).
+  - *Numerical evidence only:* high-precision refinement (`data/oqp1_exact/numerics/highprec_class7_extended.json`, 110 digits, last step stable to 102 digits) gave `-0.30627998316053000961262739063919340880795278715...`; integer-relation searches found no integer polynomial of degree $\le 16$ with $|\text{coeff}| \le 10^4$, nor of degree $\le 12$ with $|\text{coeff}| \le 10^7$.
+- **Class 9** (`data/oqp1_exact/symmetric_certificates/class9_level3aaa_symmetric.json`, level `1+A+B+AA+AB+BB+AAB+ABB+AAA`, Gram size 194, symmetry blocks `52, 48, 48, 46`): certified rational interval `[-0.414222930000, -0.414222860662]`, width `6.9e-08` (improved from `1.1e-05` in the first stage).
+  - *Numerical evidence only:* a 40-digit refinement (`data/oqp1_exact/numerics/highprec_class9.json`, $6 \times 6$, 200 iterations, last step stable to 11 digits) reached `-0.41422286520028545028407536137662285` without converging, so no polynomial search is reported.
 
 ### 4. Five-Setting Nonlocal Quantum Behaviour with Local Four-Setting Restrictions (Proved in Exact Arithmetic)
 
@@ -97,9 +104,9 @@ The proof of this general theorem is a complete written proof and is **not machi
 
 ## Limits
 
-- **Undetermined minima:** The quantum minima of classes 3, 5, 7, and 9 are not determined in this release; only the certified rational intervals above are proved, and no closed form is claimed for them. For classes 3 and 5, $(6 - 4\sqrt{6})/15$ is numerical evidence only. For class 7, a 50-digit refinement from the $5 \times 5$ strategy (`data/oqp1_exact/numerics/highprec_class7.json`) found no integer polynomial of degree $\le 8$ with coefficients of absolute value $\le 10^6$ (numerical evidence only). For class 9, the interval has width $1.1 \times 10^{-5}$; a 40-digit refinement of the $6 \times 6$ strategy (`data/oqp1_exact/numerics/highprec_class9.json`) reached a value below the strategy value in the table above without converging (numerical evidence only).
+- **Undetermined minima:** The quantum minima of classes 7 and 9 are not determined; only the certified rational intervals above are proved, and no closed form is claimed for them.
 - **Scope of the five-setting results:** The explicit exact-arithmetic example is for `(2, 5, 3, 2)` ($K = 5$) only. The general theorem holds in every scenario but is conditional: whether the $K$-versus-$(K - 1)$ phenomenon occurs for given $(X, A, B)$ depends on whether some facet with $K$ indispensable settings is quantum-violated in that scenario, which is not addressed here. The proof of the general theorem is written out in full (a note with the proof is in preparation) and is not machine-checked; only its class-10 instance is checked in exact arithmetic.
-- **Prior work on class 5:** Initial checks of `arXiv:2611.37893v1`, Cope and Colbeck (`arXiv:1812.10017v3`) and their supplementary files, and the Faacets data repository found no published quantum values for the three-setting classes 3, 4, and 5; the quantum-value baseline was therefore run on class 2 (lifted CHSH) against Tsirelson's bound. Class 5 is nevertheless, up to relabelling, an outcome lifting of Pironio's inequality (`arXiv:1402.6914v2`, Eq. (3)), whose quantum value (numerically, to four digits, `-0.2532`, attained with two qutrits) and two-qubit value were published in Brunner et al. (`arXiv:0802.0760v2`) and restated in Pironio (2014), and whose two-qubit value was recovered independently in Navascués and Vértesi (`arXiv:1412.0924`); for class 5, this release adds the certified interval, the equality with class 3, and the numerical candidate value (numerical evidence only).
+- **Prior-art coverage:** The dated source checks recorded in `data/oqp1_facets/prior_art_checks.json`, `data/oqp1_exact/prior_art_checks_phase2.json`, and `data/oqp1_exact/prior_art_checks_phase3.json` have incomplete citing-literature coverage; novelty claims above are strictly scoped to those recorded sources and searches.
 
 ---
 
@@ -108,44 +115,60 @@ The proof of this general theorem is a complete written proof and is **not machi
 ```text
 .
 ├── README.md
-├── LICENSE                                    # MIT License
+├── LICENSE                                         # MIT License
 ├── pyproject.toml
-├── verify.sh                                  # One-command zero-dependency exact verifier
+├── verify.sh                                       # One-command zero-dependency exact verifier
 ├── src/qc_lab/
 │   ├── __init__.py
-│   ├── oracles.py                             # Exact rational pivoted LDL^T PSD oracle
-│   ├── oqp1_facets.py                         # Facet verification, NPA normal forms, Q certificates
-│   ├── oqp1_exact.py                          # Exact Q(sqrt(2)) strategies, certificates, post-processing
-│   └── qsqrt2.py                              # Exact Q(sqrt(2)) ordered field & pivoted LDL^T
+│   ├── oracles.py                                  # Exact rational pivoted LDL^T PSD oracle
+│   ├── oqp1_facets.py                              # Facet verification, NPA normal forms, Q certificates
+│   ├── oqp1_exact.py                               # Exact Q(sqrt(2)) strategies, certificates, post-processing
+│   ├── qsqrt2.py                                   # Exact Q(sqrt(2)) ordered field & pivoted LDL^T
+│   ├── numfield_tower.py                           # Ordered towers of real quadratic extensions & exact LDL^T
+│   └── oqp1_phase3.py                              # Custom-letter polynomials & tower-field certificate checks
 ├── scripts/
-│   ├── oqp1_t0_verify_facets.py               # Table 2 facet & Cope-Colbeck equivalence checks
-│   ├── oqp1_certify.py                        # Exact rational verifier (Phase 1 + class-10 T2)
-│   ├── oqp1_exact_certify.py                  # Exact Q(sqrt(2)) & class 3/5 equivalence verifier
-│   └── oqp1_t2_construct.py                   # Optional LP finder for the class-10 local decompositions
+│   ├── oqp1_t0_verify_facets.py                    # Table 2 facet & Cope-Colbeck equivalence checks
+│   ├── oqp1_certify.py                             # Exact rational verifier (Phase 1 + class-10 T2)
+│   ├── oqp1_exact_certify.py                       # Exact Q(sqrt(2)) & class 3/5 equivalence verifier
+│   ├── oqp1_phase3_certify.py                      # Exact Q(sqrt(6)) & symmetry-reduced class 7/9 verifier
+│   ├── oqp1_literature_identification.py           # Exact identification of classes 5 & 3 with published forms
+│   └── oqp1_t2_construct.py                        # Optional LP finder for the class-10 local decompositions
 ├── tests/
 │   ├── test_oqp1_facets.py
-│   └── test_oqp1_exact.py
+│   ├── test_oqp1_exact.py
+│   └── test_oqp1_phase3.py
 └── data/
     ├── oqp1_facets/
-    │   ├── table2_facets.json                 # Verbatim Table 2 rows with source hashes
-    │   ├── cope_colbeck_2332.json             # Cope-Colbeck (2,3,3,2) representatives
-    │   ├── prior_art_checks.json              # Dated source checks behind the paragraph on prior work for class 5
+    │   ├── table2_facets.json                      # Verbatim Table 2 rows with source hashes
+    │   ├── cope_colbeck_2332.json                  # Cope-Colbeck (2,3,3,2) representatives
+    │   ├── prior_art_checks.json                   # Phase 1 dated source checks
     │   ├── t0_facet_verification.json
-    │   ├── t1_results.json                    # Table 1(b) & first-stage certified intervals
-    │   ├── t2_construction.json               # Class-10 five-setting / four-local construction
+    │   ├── t1_results.json                         # First-stage certified intervals
+    │   ├── t2_construction.json                    # Class-10 five-setting / four-local construction
     │   ├── t2_results.json
-    │   ├── strategies/class{2..10}.json       # Exact rational projective strategies
-    │   └── certificates/class{2..10}.json     # Exact rational SOS Gram certificates
+    │   ├── strategies/class{2..10}.json            # Exact rational projective strategies
+    │   └── certificates/class{2..10}.json          # Exact rational SOS Gram certificates
     └── oqp1_exact/
-        ├── exact_results.json                 # Table 1(a) & class 3/5 exact results
-        ├── strategy_class{2,4,6,8,10}.json    # Exact Q(sqrt(2)) two-qubit strategies
-        ├── certificate_class{2,4,6,8,10}.json # Exact Q(sqrt(2)) SOS Gram certificates
-        ├── postprocessing_3_5.json            # Local post-processing maps T and T'
-        ├── prior_art_checks_phase2.json       # Repeat of those checks before the exact-value stage
-        └── numerics/                          # Numerical evidence only (not proofs)
+        ├── exact_results.json                      # Phase 2 Q(sqrt(2)) & class 3/5 equality results
+        ├── phase3_results.json                     # Phase 3 Q(sqrt(6)) & tightened class 7/9 results
+        ├── strategy_class{2,4,6,8,10}.json         # Exact Q(sqrt(2)) two-qubit strategies
+        ├── certificate_class{2,4,6,8,10}.json      # Exact Q(sqrt(2)) SOS Gram certificates
+        ├── postprocessing_3_5.json                 # Local post-processing maps T and T'
+        ├── class5_tower_strategy.json              # Exact Q(sqrt(6))(sqrt(4-sqrt(6))) two-qutrit strategy
+        ├── class5_qsqrt6_certificate.json          # Exact Q(sqrt(6)) Gram-size-28 SOS certificate
+        ├── literature_class5.json                  # Pinned source transcriptions of Pironio (2014) & Brunner (2008)
+        ├── literature_identification.json          # Exact 288-strategy identifications for classes 5 & 3
+        ├── prior_art_checks_phase2.json            # Phase 2 dated source checks
+        ├── prior_art_checks_phase3.json            # Phase 3 dated source checks
+        ├── symmetric_certificates/
+        │   ├── class7_level3_symmetric.json        # Tightened exact rational certificate for class 7 (size 125)
+        │   └── class9_level3aaa_symmetric.json     # Tightened exact rational certificate for class 9 (size 194)
+        └── numerics/                               # Numerical evidence only (not proofs)
             ├── class9_level3_dual.json
+            ├── class9_symmetric_attempts.json
             ├── highprec_class5.json
             ├── highprec_class7.json
+            ├── highprec_class7_extended.json
             └── highprec_class9.json
 ```
 
